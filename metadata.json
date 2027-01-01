@@ -1,0 +1,6 @@
+{
+  "name": "JobShield AI – Internship & Job Scam Detector",
+  "description": "Analyze recruitment messages, offer letter documents, and job URLs with hybrid rule checks, multimodal AI inspection, and web-grounded company verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
