@@ -1,9 +1,9 @@
 import type { AIAnalysisPayload } from '../types/scan';
 
-async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
+async function postGemini<T>(body: Record<string, unknown>): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await fetch('/api/gemini', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -35,7 +35,7 @@ export async function analyzeMessageAPI(payload: {
   companyName?: string;
   recruiterEmail?: string;
 }): Promise<AIAnalysisPayload> {
-  return postJson<AIAnalysisPayload>('/api/analyze/message', payload);
+  return postGemini<AIAnalysisPayload>({ action: 'message', ...payload });
 }
 
 export async function analyzeDocumentAPI(payload: {
@@ -44,7 +44,7 @@ export async function analyzeDocumentAPI(payload: {
   base64Data: string;
   notes?: string;
 }): Promise<AIAnalysisPayload> {
-  return postJson<AIAnalysisPayload>('/api/analyze/document', payload);
+  return postGemini<AIAnalysisPayload>({ action: 'document', ...payload });
 }
 
 export async function analyzeUrlAPI(payload: {
@@ -52,5 +52,5 @@ export async function analyzeUrlAPI(payload: {
   companyName?: string;
   recruiterEmail?: string;
 }): Promise<AIAnalysisPayload> {
-  return postJson<AIAnalysisPayload>('/api/analyze/url', payload);
+  return postGemini<AIAnalysisPayload>({ action: 'url', ...payload });
 }
